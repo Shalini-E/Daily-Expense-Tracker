@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Expense Tracker</title>
+</head>
+
+<body>
+    <script>
+        let expenses = []
+        let total = 0
+        function convert() {
+            let expense = document.getElementById('expensename').value
+            let amount = Number(document.getElementById('amount').value)
+            let category = document.getElementById('category').value
+            let date = document.getElementById('date').value
+            let payment = document.getElementById('payment').value
+            // console.log(expense)
+            // console.log(amount)
+            // console.log(category)
+            // console.log(date)
+            // console.log(payment)
+            let expensedetails = {
+                name: expense,
+                amount: amount,
+                category: category,
+                date: date,
+                payment: payment
+            }
+            //console.log(expensedetails)
+            expenses.push(expensedetails)
+            total = total + Number(amount)
+            console.log(total)
+            console.log(expenses)
+            let result = document.getElementById('result')
+            result.innerHTML += `
+  <p>
+    ${expensedetails.name}
+    -₹${expensedetails.amount}
+    -${expensedetails.category}
+    -${expensedetails.date}
+    -${expensedetails.payment}
+    </p>`
+            document.getElementById('expenseform').reset()
+            document.getElementById('totalexpense').innerHTML = "TotalExpenses:" + total
+            document.getElementById('numberofexpenses').innerHTML = "Number of Expenses:" + expenses.length
+
+        }       
+    </script>
+
+    <style>
+        /* #expenseform {
+            margin-top: 200px;
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+           min-height: 300px;
+            width: 510px;
+            text-align: center;
+            border-radius: 100px;
+            padding: 50px;
+            margin-left: 500px;
+            color: #3c5a3c;
+            box-sizing: border-box;
+        } */
+
+        h1 {
+            color: #132e35;
+        }
+
+        input {
+            margin-bottom: 18px;
+            padding: 5px;
+            color: #ef6706;
+            border-radius: 80px;
+            border-color: black black;
+        }
+
+        select {
+            margin-bottom: 18px;
+            color: #ef6706;
+            padding: 5px;
+            border-radius: 80px;
+            border-color: black black;
+        }
+
+        label {
+            padding: 5px;
+        }
+
+        /* body {
+            margin:0;
+            min-height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            align-items:center;
+            background: linear-gradient(135deg, #be97eb 0%, #f1edff 35%, #222c34 65%, #fff5ed 100%);
+            background-attachment:cover ;
+            background-size: cover;
+        } */
+
+        button {
+            background-color: white;
+            outline: none;
+            border-radius: 20px;
+            padding: 10px;
+            margin-top: 5px;
+            color: rgb(97, 97, 31)
+        }
+
+        button:hover {
+            background-color: aqua;
+            color: black;
+        }
+
+        .last {
+            margin-top: 2px;
+            background-color: cadetblue;
+            
+        }
+
+        html {
+            min-height: 100%;
+            background: linear-gradient(135deg, #be97eb 0%, #f1edff 35%, #222c34 65%, #fff5ed 100%);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            box-sizing: border-box;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #be97eb 0%, #f1edff 35%, #222c34 65%, #fff5ed 100%);
+            background-repeat: no-repeat;
+            background-size: cover;
+            overflow: hidden;
+            background-position: center;
+        }
+
+        #expenseform {
+            margin: 0;
+            width: min(510px, 100%);
+            min-height: 300px;
+            box-sizing: border-box;
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+            text-align: center;
+            border-radius: 40px;
+            padding: 30px;
+            color: #3c5a3c;
+        }
+    </style>
+
+
+    <form id="expenseform">
+        <h1>Daily Expense Tracker</h1>
+        <div>
+            <label>Enter Expense Name:</label>
+            <input type="text" id="expensename" required>
+            <!--
+        <select>
+            <option>-- Choose Name --</option>
+            <option>Breakfast</option>
+            <option>Lunch</option>
+            <option>Movie</option>
+            <option>Grocessary</option>
+            <option>Mobile Recharge</option>
+            <option>Dinner</option>
+        </select>
+    -->
+        </div>
+
+        <div>
+            <label>Enter Amount:</label>
+            <input type="number" id="amount" required>
+        </div>
+
+        <div>
+            <label>Category:</label>
+            <select id="category" required>
+                <option value="">-- choose one --</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Education">Education</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="others">others</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Date:</label>
+            <input type="date" id="date" required>
+        </div>
+
+        <div>
+            <label>Payment Method:</label>
+            <select id="payment" required>
+                <option value="">-- Choose Payment Method --</option>
+                <option value="cash">cash</option>
+                <option value="UPI">UPI</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="Credit Card">Credit Card</option>
+            </select>
+        </div>
+        <div>
+            <button type="submit" onclick="convert()">Add Expense</button>
+        </div>
+        <div class="last">
+            <div id="result" class="result"></div>
+            <div id="totalexpense"></div>
+            <div id="numberofexpenses"></div>
+        </div>
+    </form>
+</body>
+
+</html>
